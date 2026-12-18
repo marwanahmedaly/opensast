@@ -1,14 +1,27 @@
 # OpenSAST
 
-**Local-first, AI-assisted static application security testing for Python.**
+**A local AI security scanner for Python.** CodeQL finds suspected vulnerabilities, OpenSAST gathers the code evidence for each one, and a local LLM verifies them. No code leaves your machine.
+
+| | OpenSAST | Stock CodeQL |
+|---|---|---|
+| **F1 on OWASP BenchmarkPython** (293 official tests, 4 CWEs) | **62.6%** | 45.9% |
+| Precision / recall | 55.0% / 72.8% | 43.1% / 49.1% |
+
+*Research prototype; development-exposed evaluation.* **A result we rejected:** a QLoRA fine-tune of the verifier lowered labeled F1 from 66.7% to 46.2%, so it was not used.
+
+Master's project, School of Computing, Queen's University, supervised by Dr. Bram Adams. Team of 3: Marwan Aly (team lead), Abdelazez Mohamed Azez, Mohamed Mahmoud.
+
+**Stack:** Python · CodeQL and custom QL queries · local LLM (Qwen3-Coder-30B, GGUF, llama.cpp) · FastAPI dashboard · GitHub Actions
+
+![OpenSAST dashboard: scan results with AI decisions and human review](docs/img/dashboard-results.png)
+
+**[Project website](https://marwanahmedaly.github.io/opensast-website/)** (research journey, full evaluation, report and presentation) · [Install](#installation) · [Scan a project](#scan-your-first-project) · [How it works](#how-it-works) · [GitHub Actions](#github-actions-and-cicd) · [Documentation](#documentation)
+
+## About
 
 OpenSAST combines stock CodeQL analysis and custom queries with focused code evidence and LLM verification. It finds suspected vulnerabilities, gathers the code needed to assess them, and presents the model's decisions alongside evidence for reviewer confirmation.
 
 Run the scanner, dashboard, workers, and inference on your own machine or inside your organization's infrastructure. No hosted OpenSAST service or external model provider is required.
-
-[Install](#installation) · [Scan a project](#scan-your-first-project) · [How it works](#how-it-works) · [GitHub Actions](#github-actions-and-cicd) · [Documentation](#documentation)
-
-For more information, including the research journey, evaluation results, report, and presentation, visit the **[OpenSAST project website](https://marwanahmedaly.github.io/opensast-website/)**.
 
 ## What OpenSAST provides
 
